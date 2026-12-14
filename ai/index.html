@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imran Mirza AI Trainer</title>
+<meta name="claude:search" content="Personal website for an AI tools trainer who teaches finance professionals, students, teachers and business teams to use ChatGPT, Claude, Copilot and similar tools at work. Dark tech look with an animated neural network, a typing chat demo, a flow diagram from inputs to outputs, a prompt anatomy graphic, programmes, sample prompts, FAQ and contact. Similar to an AI startup landing page or a trainer portfolio.">
+<meta name="description" content="Imran Mirza, ACCA. Practical AI training for finance professionals, students, teachers and business teams using ChatGPT, Claude, Copilot and other everyday AI tools.">
+<meta property="og:title" content="Imran Mirza, AI Tools Trainer">
+<meta property="og:description" content="Practical training in ChatGPT, Claude and Copilot for finance, education and business teams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090b;--bg2:#0d1114;--card:#11161a;--line:#1f272d;--ink:#eef2f4;--soft:#9aa6ae;--mint:#8ef0bd;--mint2:#2fd08a;--blue:#6fb6ff;--red:#ff6b5e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0;font-weight:700}
+h1{font-size:clamp(36px,5.2vw,58px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px;letter-spacing:-.01em}
+h3{font-size:19px}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,100px);padding-inline:max(5vw,16px);position:relative}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.lead{font-size:17px;color:var(--soft);max-width:62ch}
+.hl{color:var(--mint)}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--mint);color:#04140c;text-decoration:none;font-weight:600;border:1px solid var(--mint);font-size:15px;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--mint)}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.o:hover{border-color:var(--mint);box-shadow:none}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(7,9,11,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;margin-right:auto;white-space:nowrap;text-decoration:none}
+.logo i{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 0deg,var(--mint),var(--blue),var(--mint));display:grid;place-items:center;font-style:normal;color:#04140c;font-size:13px}
+nav .links{display:flex;gap:20px;font-size:15px}
+nav .links a{text-decoration:none;color:var(--soft);padding:10px 0}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:900px){nav .links{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+#net{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 20% 40%,rgba(7,9,11,.92),rgba(7,9,11,.4) 70%,transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(48px,7vw,96px) max(5vw,16px);z-index:2}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(17,22,26,.8);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--soft);width:max-content;max-width:100%}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 var(--mint);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(142,240,189,.6)}80%,100%{box-shadow:0 0 0 10px rgba(142,240,189,0)}}
+.hero .l{display:flex;flex-direction:column;gap:20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14px;color:var(--soft);margin-top:6px}
+.facts b{font-family:"Space Grotesk",sans-serif;font-size:24px;display:block;color:var(--ink)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* chat mock */
+.chat{width:100%;max-width:540px;justify-self:center;border:1px solid var(--line);border-radius:18px;background:rgba(13,17,20,.92);box-shadow:0 0 0 1px rgba(142,240,189,.06),0 30px 80px -30px rgba(47,208,138,.35);overflow:hidden;position:relative}
+.chat .top{display:flex;gap:6px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}
+.chat .top i{width:10px;height:10px;border-radius:50%;background:#2a3238;display:inline-block}
+.chat .top span{margin-left:8px}
+.chat .top em{margin-left:auto;font-style:normal;color:var(--mint);font-size:12px}
+.msgs{padding:18px;display:grid;gap:14px;min-height:330px;align-content:start}
+.me{justify-self:end;background:#1b2329;padding:12px 14px;border-radius:16px 16px 4px 16px;font-size:14px;max-width:92%}
+.ai{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:14px}
+.ai .av{width:28px;height:28px;border-radius:8px;background:conic-gradient(var(--mint),var(--blue),var(--mint));animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai .tx{min-height:20px}
+.ai .tx b{color:var(--mint);font-weight:600}
+.caret{display:inline-block;width:7px;height:15px;background:var(--mint);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bars{display:grid;gap:6px;margin-top:10px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:13px;color:var(--soft)}
+.bar div{height:8px;border-radius:6px;background:#1b2329;overflow:hidden}
+.bar div i{display:block;height:100%;width:0;background:var(--mint2);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar div i.neg{background:var(--red)}
+.chat .inp{margin:0 18px 18px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--soft);display:flex;justify-content:space-between}
+.chat .inp span:last-child{color:var(--mint)}
+.note{font-size:13px;color:var(--soft);margin-top:10px;text-align:center}
+
+/* marquee */
+.marq{overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg2);padding:16px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq .tr{display:flex;gap:12px;width:max-content;animation:mq 40s linear infinite}
+.marq span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;white-space:nowrap;color:var(--ink);background:var(--card)}
+.marq span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:10px;vertical-align:1px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* who */
+.who{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:30px}
+.who div{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card);position:relative;overflow:hidden}
+.who svg{width:44px;height:44px;margin-bottom:12px;color:var(--mint)}
+.who b{font-family:"Space Grotesk",sans-serif;font-size:20px;display:block;margin-bottom:6px}
+.who span{font-size:15px;color:var(--soft)}
+
+/* flow */
+.flow{margin-top:34px;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:clamp(14px,3vw,30px);overflow:hidden}
+.flow svg{width:100%;height:auto;display:block}
+.flow text{font-family:Inter,sans-serif;font-size:14px;fill:var(--ink)}
+.flow .sm{font-size:12px;fill:var(--soft)}
+.flow .box{fill:#161d22;stroke:var(--line)}
+.flow .path{fill:none;stroke:#26313a;stroke-width:2}
+.flow .dash{fill:none;stroke:var(--mint);stroke-width:2;stroke-dasharray:6 14;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.flow .core{fill:url(#cg)}
+.flow .ring{fill:none;stroke:var(--mint);opacity:.5;transform-origin:500px 190px;animation:ring 3s ease-out infinite}
+.flow .ring.b{animation-delay:1.5s}
+@keyframes ring{from{transform:scale(.7);opacity:.7}to{transform:scale(1.5);opacity:0}}
+.flowm{display:none}
+@media(max-width:700px){.flow svg{display:none}.flowm{display:grid;gap:10px}.flowm div{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:8px;align-items:center;font-size:14px}.flowm span{background:#161d22;border:1px solid var(--line);border-radius:10px;padding:10px}.flowm i{color:var(--mint);font-style:normal;text-align:center}.flowm .c{grid-template-columns:minmax(0,1fr);text-align:center;color:#04140c;background:var(--mint);border-radius:12px;padding:12px;font-weight:600}}
+
+/* grids */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:#2f5d47;transform:translateY(-3px)}
+.card h3{margin-bottom:8px}
+.card p{color:var(--soft);font-size:15px}
+.card ul{margin:10px 0 0;padding:0;list-style:none;font-size:15px}
+.card li{padding:6px 0 6px 22px;position:relative;border-top:1px solid var(--line)}
+.card li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border-radius:2px;background:var(--mint);transform:rotate(45deg)}
+.meta{font-size:13px;font-weight:600;margin-bottom:12px;display:inline-block;background:rgba(142,240,189,.12);color:var(--mint);padding:4px 12px;border-radius:999px;border:1px solid rgba(142,240,189,.25)}
+
+/* prompt anatomy */
+.anat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:30px;align-items:center}
+@media(max-width:860px){.anat{grid-template-columns:minmax(0,1fr)}}
+.parts{display:grid;gap:10px}
+.parts button{display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;align-items:start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);font:15px/1.5 Inter,sans-serif;cursor:pointer;min-height:44px}
+.parts button i{width:14px;height:14px;border-radius:4px;margin-top:4px}
+.parts button b{font-family:"Space Grotesk",sans-serif;display:block;font-size:17px}
+.parts button span{color:var(--soft);font-size:14px}
+.parts button[aria-pressed=true]{border-color:var(--mint);background:#122019}
+.pview{background:#0a0e10;border:1px solid var(--line);border-radius:16px;padding:22px;font:15px/1.8 ui-monospace,Menlo,Consolas,monospace}
+.pview mark{background:none;color:inherit;border-bottom:2px solid;padding:1px 2px;border-radius:3px;transition:background .3s}
+.pview mark.on{background:rgba(255,255,255,.08)}
+.meter{margin-top:16px;font:13px Inter,sans-serif;color:var(--soft)}
+.meter div{height:8px;border-radius:6px;background:#1b2329;margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--mint2),var(--mint));transition:width .6s}
+
+/* tabs prompts */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 18px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--mint);color:#04140c;border-color:var(--mint)}
+.pbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.pbox .card{display:flex;flex-direction:column;gap:12px}
+.pbox pre{white-space:pre-wrap;margin:0;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;background:#0a0e10;border:1px solid var(--line);border-radius:10px;padding:14px;color:#cfe9db}
+.pbox .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.copy{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#161d22;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+@media(max-width:760px){.pbox{grid-template-columns:minmax(0,1fr)}}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:30px}
+@media(max-width:700px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.cmp>div{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--card)}
+.cmp>div.yes{border-color:#2f5d47;background:linear-gradient(180deg,#10201a,var(--card))}
+.cmp h3{margin-bottom:12px}
+.cmp ul{list-style:none;margin:0;padding:0}
+.cmp li{padding:10px 0 10px 30px;border-top:1px solid var(--line);position:relative;font-size:15px}
+.cmp li::before{position:absolute;left:0;top:9px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}
+.cmp .no li::before{content:"\00d7";background:#2a1a19;color:var(--red)}
+.cmp .yes li::before{content:"\2713";background:#143023;color:var(--mint)}
+
+/* method */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:30px;counter-reset:s}
+.steps div{padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--card);position:relative;overflow:hidden}
+.steps div::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,transparent,var(--mint),transparent);transform:translateX(-100%);animation:sweep 4s ease-in-out infinite}
+.steps div:nth-child(2)::after{animation-delay:1s}.steps div:nth-child(3)::after{animation-delay:2s}.steps div:nth-child(4)::after{animation-delay:3s}
+@keyframes sweep{0%{transform:translateX(-100%)}50%,100%{transform:translateX(100%)}}
+.steps svg{width:36px;height:36px;color:var(--mint);margin-bottom:12px}
+.steps b{font-family:"Space Grotesk",sans-serif;font-size:20px;display:block;margin-bottom:8px}
+.steps p{color:var(--soft);font-size:15px}
+
+/* about */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.nums div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.nums b{font-family:"Space Grotesk",sans-serif;font-size:clamp(28px,3.6vw,40px);display:block;line-height:1;color:var(--mint)}
+.nums span{font-size:14px;color:var(--soft)}
+.tl{position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--mint),#1f272d)}
+.tl article{position:relative;padding:0 0 26px}
+.tl article::before{content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--mint)}
+.tl article:first-child::before{background:var(--mint);box-shadow:0 0 0 6px rgba(142,240,189,.15)}
+.tl small{font-size:13px;color:var(--mint);font-weight:600}
+.tl h3{font-size:18px;margin:2px 0 4px}
+.tl p{font-size:15px;color:var(--soft);margin:0}
+
+/* delivered */
+.rows{display:grid}
+.rows div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rows div:first-child{border-top:1px solid var(--line)}
+.rows em{font-style:normal;color:var(--soft);font-size:14px;text-align:right}
+.fmt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.fmt div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.fmt b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;margin-bottom:2px}
+.fmt span{font-size:14px;color:var(--soft)}
+
+/* creds */
+.creds .card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.creds svg{width:44px;height:44px;color:var(--mint)}
+.creds h3{font-size:17px;margin-bottom:2px}
+.creds p{margin:0}
+
+/* faq */
+.faq{margin-top:26px;display:grid;gap:10px;max-width:860px}
+.faq details{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--mint);font-size:22px;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--soft);padding-bottom:16px;margin:0}
+
+/* contact */
+.contact{border:1px solid #2f5d47;border-radius:24px;padding:clamp(24px,5vw,56px);background:radial-gradient(80% 120% at 100% 0%,rgba(47,208,138,.22),transparent 60%),var(--card);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+@media(max-width:800px){.contact{grid-template-columns:minmax(0,1fr)}}
+.clist{display:grid;gap:12px;font-size:17px}
+.clist div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.clist span{color:var(--soft);font-size:14px;padding-top:3px}
+.clist a{overflow-wrap:anywhere;text-decoration-color:var(--mint)}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+/* load-in */
+.rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.bar div i{width:var(--w)!important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><i>IM</i>Imran Mirza</a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#programmes">Programmes</a>
+      <a href="#prompts">Prompts</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn" href="#contact">Book a session</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="l">
+      <span class="pill rise"><b></b>Imran Mirza, ACCA &middot; AI tools trainer</span>
+      <h1 class="rise d1">Use the AI tools you already have to do <span class="hl">better work, faster.</span></h1>
+      <p class="lead rise d2">Hands-on training in ChatGPT, Claude, Copilot and similar tools for finance professionals, students, teachers and business teams. No coding and no building models. Just practical ways to save hours every week and get sharper results.</p>
+      <div class="cta rise d3">
+        <a class="btn" href="#programmes">See programmes</a>
+        <a class="btn o" href="#prompts">Try sample prompts</a>
+      </div>
+      <div class="facts rise d4">
+        <span><b>12 years</b>finance and business</span>
+        <span><b>5 markets</b>regional leadership</span>
+        <span><b>Dubai, Singapore</b>trainings delivered</span>
+      </div>
+    </div>
+    <div class="rise d2">
+      <div class="chat" aria-label="Example AI chat used in training">
+        <div class="top"><i></i><i></i><i></i><span>AI assistant</span><em>&#9679; live demo</em></div>
+        <div class="msgs">
+          <div class="me">Here is our March P&amp;L vs budget. Write a short variance note for the CFO. Keep it to 5 bullets and flag anything I should check before sending.</div>
+          <div class="ai"><div class="av"></div><div><div class="tx" id="type"></div>
+            <div class="bars" id="bars">
+              <div class="bar"><span>Revenue</span><div><i class="neg" style="--w:60%"></i></div><span>-6%</span></div>
+              <div class="bar"><span>Delivery cost</span><div><i class="neg" style="--w:40%"></i></div><span>+4%</span></div>
+              <div class="bar"><span>Marketing</span><div><i style="--w:70%"></i></div><span>-9%</span></div>
+            </div></div></div>
+        </div>
+        <div class="inp"><span>Ask a follow-up&hellip;</span><span>&#10148;</span></div>
+      </div>
+      <p class="note">Example from a training exercise, sample figures</p>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-label="Tools covered"><div class="tr" id="marq"></div></div>
+
+<section class="band" aria-labelledby="who-h">
+  <div class="wrap">
+    <h2 id="who-h">Who I train</h2>
+    <p class="lead">Every session is built around the real work of the people in the room. The tools are the same. The use cases are not.</p>
+    <div class="who">
+      <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="8" width="36" height="32" rx="4"/><path d="M14 32V24M22 32V18M30 32V22M38 32V14"/></svg><b>Finance professionals</b><span>FP&amp;A, accounting, audit and controllers who want faster reporting, analysis and commentary.</span></div>
+      <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 18 24 9l20 9-20 9z"/><path d="M12 22v10c4 4 20 4 24 0V22M44 18v12"/></svg><b>Students</b><span>ACCA, CA, MBA and university students who want to study smarter and get job ready.</span></div>
+      <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="8" width="36" height="24" rx="3"/><path d="M16 40l8-8 8 8M14 16h14M14 22h20"/></svg><b>Teachers</b><span>School and university faculty who want to plan, assess and give feedback in less time.</span></div>
+      <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="14" width="36" height="26" rx="4"/><path d="M18 14V9h12v5M6 26h36"/></svg><b>Business teams</b><span>Sales, marketing, operations, HR and founders who want to write, research and automate everyday tasks.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">Your work goes in. <span class="hl">Better work comes out.</span></h2>
+    <p class="lead">You bring the files, notes and tasks you already have. The AI assistant drafts, checks and organises. You review and decide. That is the whole idea I teach.</p>
+    <div class="flow">
+      <svg viewBox="0 0 1000 380" role="img" aria-label="Diagram: inputs such as a P&amp;L file, lesson topic, meeting notes and a CV flow into an AI assistant, which produces a CFO note, a quiz, an action list and interview practice">
+        <defs>
+          <radialGradient id="cg"><stop offset="0" stop-color="#8ef0bd"/><stop offset="1" stop-color="#2fd08a"/></radialGradient>
+        </defs>
+        <g id="paths"></g>
+        <circle class="ring" cx="500" cy="190" r="70"/>
+        <circle class="ring b" cx="500" cy="190" r="70"/>
+        <circle class="core" cx="500" cy="190" r="62"/>
+        <text x="500" y="186" text-anchor="middle" style="fill:#04140c;font-weight:700;font-family:'Space Grotesk';font-size:17px">AI assistant</text>
+        <text x="500" y="206" text-anchor="middle" style="fill:#0b3a24;font-size:12px">the one you use</text>
+        <g id="nodes"></g>
+        <text x="110" y="28" text-anchor="middle" class="sm">What you bring</text>
+        <text x="890" y="28" text-anchor="middle" class="sm">What you get</text>
+      </svg>
+      <div class="flowm" id="flowm"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="programmes" aria-labelledby="prog-h">
+  <div class="wrap">
+    <h2 id="prog-h">Training programmes</h2>
+    <p class="lead">Short, hands-on and built on tools people can open tomorrow morning. Every participant leaves with a prompt library they can reuse.</p>
+    <div class="grid" id="progs"></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="an-h">
+  <div class="wrap">
+    <h2 id="an-h">What a good prompt looks like</h2>
+    <p class="lead">Most people type one line and get a generic answer. In my sessions you learn a simple five-part structure. Tap each part to see it in the prompt.</p>
+    <div class="anat">
+      <div class="parts" id="parts"></div>
+      <div>
+        <div class="pview" id="pview"></div>
+        <div class="meter">Prompt strength <div><i id="meter" style="width:100%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prompts" aria-labelledby="pr-h">
+  <div class="wrap">
+    <h2 id="pr-h">Sample prompts from my sessions</h2>
+    <p class="lead">A small taste of what participants practise. Copy one and try it in ChatGPT, Claude or Copilot.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="pbox" id="pbox"></div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <h2 id="cmp-h">Trying AI alone vs. learning it properly</h2>
+    <div class="cmp">
+      <div class="no"><h3>Trying it alone</h3><ul>
+        <li>One-line prompts and generic answers</li>
+        <li>Not sure which tool fits which task</li>
+        <li>Worried about putting company data in</li>
+        <li>Used once, then forgotten</li>
+        <li>Each person figures it out separately</li></ul></div>
+      <div class="yes"><h3>After a session</h3><ul>
+        <li>A clear prompt structure that works every time</li>
+        <li>The right tool for each task, from what you already have</li>
+        <li>Simple rules for safe and responsible use</li>
+        <li>Built into weekly routines and reports</li>
+        <li>A shared prompt library for the whole team</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="method" aria-labelledby="m-h">
+  <div class="wrap">
+    <h2 id="m-h">How I teach AI at work</h2>
+    <p class="lead">I come from finance and operations, not from a tech lab. So I treat AI like any other business decision: start with the problem and keep only what works.</p>
+    <div class="steps">
+      <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="7"/><circle cx="20" cy="20" r="1.5" fill="currentColor"/></svg><b>Start with the task</b><p>Pick a real task that takes time or causes mistakes. Never start from the tool.</p></div>
+      <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="6" width="11" height="11" rx="2"/><rect x="23" y="6" width="11" height="11" rx="2"/><rect x="6" y="23" width="11" height="11" rx="2"/><rect x="23" y="23" width="11" height="11" rx="2" fill="currentColor"/></svg><b>Choose the right tool</b><p>Match the task to the tool your team already has, and to what your data rules allow.</p></div>
+      <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 12h24M8 20h16M8 28h10"/><path d="M24 28l4 4 8-9"/></svg><b>Prompt, then check</b><p>Write clear prompts, give context, and always review the output. AI drafts, people decide.</p></div>
+      <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M32 14a13 13 0 1 0 2 9"/><path d="M33 6v8h-8"/></svg><b>Make it a habit</b><p>Save prompts that work, measure the time saved, and share them across the team.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="about" aria-labelledby="ab-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="ab-h">Why learn from me</h2>
+      <p class="lead">I am an ACCA with 12 years in banking, insurance, e-commerce and logistics. Today I lead Systems and Analytics at Daraz (Alibaba Group) across five South Asian markets, where I built the AI and automation pipeline for service, approvals and operations.</p>
+      <p class="lead">I teach what I use. The examples come from real reports, real approvals and real deadlines, so people see how AI fits into their actual job.</p>
+      <div class="nums">
+        <div><b>$2.5M</b><span>annual savings from data-led restructuring</span></div>
+        <div><b>400%</b><span>capacity gain from an automation business case</span></div>
+        <div><b>8</b><span>currencies in regional planning</span></div>
+        <div><b>12</b><span>direct reports across countries</span></div>
+      </div>
+    </div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="td-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="td-h">Training delivered</h2>
+      <p class="lead">Workshops for finance and business teams in the region, in person and online.</p>
+      <div class="fmt">
+        <div><b>Workshop</b><span>Half day or full day</span></div>
+        <div><b>Bootcamp</b><span>Two to four sessions with practice</span></div>
+        <div><b>In-house</b><span>Built on your own reports and tasks</span></div>
+        <div><b>1:1 coaching</b><span>For leaders and professionals</span></div>
+      </div>
+    </div>
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+
+<section class="band alt" id="credentials" aria-labelledby="cr-h">
+  <div class="wrap">
+    <h2 id="cr-h">Credentials</h2>
+    <div class="grid creds" id="creds"></div>
+  </div>
+</section>
+
+<section class="band" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h">Common questions</h2>
+    <div class="faq" id="faqs"></div>
+  </div>
+</section>
+
+<section class="band" id="contact" aria-labelledby="ct-h" style="padding-top:0">
+  <div class="wrap contact">
+    <div>
+      <h2 id="ct-h">Plan a session for your team</h2>
+      <p class="lead">Tell me who will attend and what they spend most time on. I will suggest a format and send an outline within two working days.</p>
+      <p class="lead">Online worldwide. In person in Pakistan and the UAE.</p>
+      <a class="btn" href="mailto:imran.mirza@twiftech.com?subject=AI%20training%20enquiry">Email me</a>
+    </div>
+    <div class="clist">
+      <div><span>Official</span><a href="mailto:imran.mirza@twiftech.com">imran.mirza@twiftech.com</a></div>
+      <div><span>Email</span><a href="mailto:i.m.hussain@hotmail.com">i.m.hussain@hotmail.com</a></div>
+      <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/imran-mirza15" target="_blank" rel="noopener">linkedin.com/in/imran-mirza15</a></div>
+      <div><span>Based in</span><b style="font-weight:500">Karachi, Pakistan</b></div>
+      <div><span>Also see</span><a href="https://imranmirzaacca.github.io/imranmirza.com/" target="_blank" rel="noopener">Strategy and finance profile</a></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>&copy; 2026 Imran Mirza, ACCA</span><span>AI training for finance, education and business</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* neural network canvas */
+const cv=$('net'),cx=cv.getContext('2d');let W=0,H=0,pts=[],pulses=[],raf=0,vis=true;
+const mk=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  const n=Math.round(Math.min(90,W*H/14000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}));pulses=[];};
+const draw=()=>{cx.clearRect(0,0,W,H);const L=140;
+  for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
+    if(d<L){cx.strokeStyle=`rgba(142,240,189,${(1-d/L)*.22})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();
+      if(!still&&Math.random()<.0009&&pulses.length<14)pulses.push({a,b,t:0})}}
+  for(const p of pts){cx.fillStyle='rgba(142,240,189,.75)';cx.beginPath();cx.arc(p.x,p.y,1.8,0,7);cx.fill()}
+  pulses=pulses.filter(q=>(q.t+=.02)<1);
+  for(const q of pulses){const x=q.a.x+(q.b.x-q.a.x)*q.t,y=q.a.y+(q.b.y-q.a.y)*q.t;cx.fillStyle='rgba(111,182,255,.95)';cx.beginPath();cx.arc(x,y,3,0,7);cx.fill()}
+  if(!still&&vis)raf=requestAnimationFrame(draw)};
+const netRO=new ResizeObserver(()=>{mk();cancelAnimationFrame(raf);draw()});netRO.observe(cv);
+const netIO=new IntersectionObserver(e=>{vis=e[0].isIntersecting;cancelAnimationFrame(raf);if(vis)draw()});netIO.observe(cv);
+
+/* typing demo */
+const msg='Revenue is 6% under budget, mainly lower order volume in week 3. Delivery cost is 4% over. Marketing came in 9% under. Check first: the delivery line includes a one-off accrual.';
+const tx=$('type'),bars=[...document.querySelectorAll('#bars i')];
+const fill=()=>bars.forEach(b=>b.style.width=b.style.getPropertyValue('--w'));
+if(still){tx.textContent=msg;fill()}else{
+  let k=0;const head=document.createElement('b');head.textContent='March variance: ';tx.append(head);const body=document.createTextNode('');tx.append(body);const car=document.createElement('span');car.className='caret';tx.append(car);
+  const tick=()=>{if(k<=msg.length){body.data=msg.slice(0,k);k+=2;setTimeout(tick,28)}else{fill();setTimeout(()=>{car.remove()},1200)}};
+  setTimeout(tick,900)}
+
+/* tools marquee */
+const tools=['ChatGPT','Claude','Microsoft Copilot','Copilot in Excel','Copilot in PowerPoint','Google Gemini','Perplexity','NotebookLM','Power BI with Copilot','Canva AI','Gamma','Zapier','Power Automate'];
+const chips=tools.map(t=>`<span>${esc(t)}</span>`).join('');$('marq').innerHTML=chips+chips.replace(/<span>/g,'<span aria-hidden="true">');
+
+/* flow diagram */
+const ins=['P&L and budget file','Lesson topic','Meeting notes','CV and job post'],outs=['CFO variance note','Quiz and rubric','Action list and email','Interview practice'];
+const ys=[80,153,226,299];let pth='',nd='';
+ys.forEach((y,i)=>{
+  const a=`M220 ${y} C360 ${y} 380 190 438 190`,b=`M562 190 C620 190 640 ${y} 780 ${y}`;
+  pth+=`<path class="path" d="${a}"/><path class="dash" d="${a}" style="animation-delay:-${i*.4}s"/><path class="path" d="${b}"/><path class="dash" d="${b}" style="animation-delay:-${i*.4+.2}s"/>`;
+  nd+=`<rect class="box" x="10" y="${y-24}" width="210" height="48" rx="12"/><text x="115" y="${y+5}" text-anchor="middle">${esc(ins[i])}</text>`;
+  nd+=`<rect class="box" x="780" y="${y-24}" width="210" height="48" rx="12" style="stroke:#2f5d47"/><text x="885" y="${y+5}" text-anchor="middle">${esc(outs[i])}</text>`;
+});
+$('paths').innerHTML=pth;$('nodes').innerHTML=nd;
+$('flowm').innerHTML=ins.map((x,i)=>`<div><span>${esc(x)}</span><i>&rarr;</i><span>${esc(outs[i])}</span></div>`).join('')+'<div class="c">All through the AI assistant you already use</div>';
+
+/* programmes */
+const progs=[
+ {a:'Finance professionals',t:'AI for Finance and FP&A',p:'Cut the time spent on reporting and analysis without losing control of the numbers.',l:['Variance commentary and board pack drafts','Excel formulas, checks and Copilot in Excel','Forecast assumptions and scenario thinking','Power BI with AI: faster DAX and insights','Data privacy rules for financial data']},
+ {a:'Students',t:'AI for Students and Job Seekers',p:'Use AI as a study partner and career coach, the honest way.',l:['Study plans, summaries and practice questions','Exam prep for ACCA, CA and similar','CV, LinkedIn and cover letters that sound like you','Mock interviews with AI feedback','Using AI without breaking academic rules']},
+ {a:'Teachers',t:'AI for Teachers and Trainers',p:'Spend less time on admin and more time with learners.',l:['Lesson plans and session outlines','Quizzes, case studies and marking rubrics','Feedback on student work at scale','Material for different learning levels','Spotting and handling AI misuse']},
+ {a:'Business teams',t:'AI for Business and Commercial Teams',p:'Everyday productivity for sales, marketing, operations and HR.',l:['Emails, proposals and reports in minutes','Market and competitor research','Meeting notes, action lists and follow ups','Customer replies and service scripts','Simple no-code automations']},
+ {a:'Managers and leaders',t:'AI Adoption for Managers',p:'Decide where AI helps your team and roll it out safely.',l:['Picking use cases by value and risk','Team guidelines and approved tools','Measuring time saved and quality','Building a shared prompt library','Leading the change, not just the tool']},
+ {a:'Everyone',t:'Prompting Foundations',p:'The core skill behind every AI tool, in one practical session.',l:['How AI assistants work, in plain words','A simple prompt structure that works','Giving context, files and examples','Checking output for errors','Choosing between ChatGPT, Claude and Copilot']}
+];
+$('progs').innerHTML=progs.map(x=>`<article class="card"><span class="meta">${esc(x.a)}</span><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p><ul>${x.l.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></article>`).join('');
+
+/* prompt anatomy */
+const parts=[
+ {k:'Role',c:'#8ef0bd',d:'Tell the AI who to act as.',t:'You are a finance business partner.'},
+ {k:'Context',c:'#6fb6ff',d:'Give the background and the data.',t:'Here is our March P&L against budget for an e-commerce business.'},
+ {k:'Task',c:'#ffd36b',d:'Say exactly what you need.',t:'Explain the main variances for the CFO.'},
+ {k:'Format',c:'#ff9bd2',d:'Set the length, tone and layout.',t:'Use 5 bullets in plain English with numbers.'},
+ {k:'Check',c:'#ff8a7a',d:'Ask it to flag risks and gaps.',t:'List 3 things I should verify before sending.'}
+];
+const on=new Set(parts.map((_,i)=>i));
+const renderP=()=>{
+  $('parts').innerHTML=parts.map((p,i)=>`<button type="button" id="part-${i}" data-i="${i}" aria-pressed="${on.has(i)}"><i style="background:${p.c}"></i><span><b>${esc(p.k)}</b><span>${esc(p.d)}</span></span></button>`).join('');
+  $('pview').innerHTML=on.size?parts.map((p,i)=>on.has(i)?`<mark style="border-color:${p.c}">${esc(p.t)}</mark> `:'').join(''):'<span style="color:var(--soft)">Turn on a part to build the prompt.</span>';
+  $('meter').style.width=(on.size/parts.length*100)+'%';
+};
+$('parts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);renderP();$('part-'+i).focus()});
+renderP();
+
+/* sample prompts */
+const prompts=[
+ {k:'Finance',items:[
+  {h:'Variance commentary',p:'You are a finance business partner. Here is our monthly P&L against budget [paste table]. Write 5 short bullets for the CFO explaining the main variances. Use plain English, show numbers, and list 3 things I should double check before sending.'},
+  {h:'Excel helper',p:'I have sales in column C and returns in column D for 12 months. Give me an Excel formula for net sales growth month on month, explain it in one line, and tell me how to handle months with zero sales.'}]},
+ {k:'Students',items:[
+  {h:'Exam study plan',p:'I am preparing for the ACCA Performance Management exam in 8 weeks. I can study 2 hours on weekdays and 4 hours on weekends. Build a weekly study plan, include practice questions each week, and leave the last week for revision.'},
+  {h:'Interview practice',p:'Act as an interviewer for a graduate finance analyst role. Ask me one question at a time. After each answer, give me short feedback on content and clarity, then ask the next question.'}]},
+ {k:'Teachers',items:[
+  {h:'Lesson plan',p:'Create a 45 minute lesson plan for Grade 9 on simple interest. Include a 5 minute warm up, one real life example from Pakistan, a group activity, and an exit quiz of 5 questions with answers.'},
+  {h:'Marking rubric',p:'Create a marking rubric for a 500 word business case essay. Use 4 criteria and 4 levels. Keep the wording simple enough that students can use it to check their own work.'}]},
+ {k:'Business',items:[
+  {h:'Proposal draft',p:'Draft a one page proposal for a logistics client who wants to cut delivery cost by 10%. Include the problem, our approach in 3 steps, timeline and next steps. Keep the tone confident but not salesy.'},
+  {h:'Meeting to actions',p:'Here are my meeting notes [paste notes]. Turn them into a list of decisions, action items with owners and due dates, and open questions. Then draft a short follow up email to the team.'}]}
+];
+const tabs=$('tabs'),pbox=$('pbox');
+tabs.innerHTML=prompts.map((x,i)=>`<button role="tab" id="tab-${i}" aria-selected="${i===0}" data-i="${i}">${esc(x.k)}</button>`).join('');
+const show=i=>{[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));
+  pbox.innerHTML=prompts[i].items.map((x,j)=>`<div class="card"><div class="hd"><h3>${esc(x.h)}</h3><button class="copy" data-c="${i}-${j}">Copy</button></div><pre>${esc(x.p)}</pre></div>`).join('')};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+pbox.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const [i,j]=b.dataset.c.split('-').map(Number);
+  try{await navigator.clipboard.writeText(prompts[i].items[j].p);b.textContent='Copied'}catch(err){b.textContent='Select and copy'}
+  setTimeout(()=>{b.textContent='Copy'},1800)});
+show(0);
+
+/* timeline */
+const tl=[
+ {d:'2021 to now',t:'Head of Systems and Analytics, Daraz (Alibaba Group)',p:'Regional role across Pakistan, Bangladesh, Nepal, Sri Lanka and Myanmar. Built the AI and automation pipeline, led the AliWork migration across 5 markets, and runs multi-currency planning.'},
+ {d:'2020 to 2021',t:'Head of MIS, First Women Bank',p:'Partnered with the CFO on planning and Board reporting. Validated WhatsApp Banking and chatbots. Enabled 15% deposit growth.'},
+ {d:'2019 to 2020',t:'Business Analyst, United Bank Limited',p:'Project and loan finance reporting and Treasury support.'},
+ {d:'2016 to 2019',t:'Assistant Manager Finance, TPL Insurance',p:'Led planning and reporting. Rolled out Intacct cloud ERP to 20+ users.'}
+];
+$('tl').innerHTML=tl.map(x=>`<article><small>${esc(x.d)}</small><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p></article>`).join('');
+
+const rows=[['Regional FP&A programmes','Dubai, 2023 to 2025'],['Activity-Based Costing workshop, Daraz Group','Singapore, 2023'],['AI Tools for Finance and Business','Online and in person'],['Power BI and PL-300 preparation','Online and in person'],['Strategic Financial Planning','Corporate teams'],['Corporate Tax UAE and Transfer Pricing','Finance teams']];
+$('rows').innerHTML=rows.map(r=>`<div><span>${esc(r[0])}</span><em>${esc(r[1])}</em></div>`).join('');
+
+const badge='<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4l5 4 6-1 2 6 5 4-3 5 1 6-6 2-3 5-6-2-6 2-3-5-6-2 1-6-3-5 5-4 2-6 6 1z"/><path d="M16 22l4 4 8-8"/></svg>';
+const creds=[['Certified AI Application Engineer','Alibaba'],['Agentic and Robotic AI','PIAIC, 2025'],['Power BI Pro, PL-300','Pragmatic Works, 2024'],['ACCA Member','Association of Chartered Certified Accountants, UK, 2016'],['Blockchain Specialist','PIAIC, 2023'],['Communication and Soft Skills','MoITT Pakistan, 2022']];
+$('creds').innerHTML=creds.map(c=>`<div class="card">${badge}<div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div></div>`).join('');
+
+const faqs=[
+ ['Do participants need any technical or coding skills?','No. If you can write an email and use Excel, you can follow every session. We only use tools that are ready to use.'],
+ ['Which AI tools do you cover?','Mainly ChatGPT, Claude and Microsoft Copilot, plus others like Gemini, Perplexity and NotebookLM where they fit. I adjust to the tools your organisation has approved.'],
+ ['Is it safe to use company data with AI?','Every programme covers simple rules for what to share, what to anonymise and which settings to use, so teams can work with AI without putting data at risk.'],
+ ['Can the training be tailored to our team?','Yes. In-house sessions use your own reports, tasks and examples, so people practise on real work.'],
+ ['Do you train online?','Yes. Sessions run live online for teams anywhere, and in person in Pakistan and the UAE.']
+];
+$('faqs').innerHTML=faqs.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
